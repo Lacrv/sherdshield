@@ -1,0 +1,41 @@
+name: Bug Report (Beta)
+description: Сообщить о проблеме подключения, скорости или работы сервисов
+title: "[Bug]: "
+labels: ["beta", "bug"]
+body:
+  - type: input
+    id: isp
+    attributes:
+      label: Оператор и регион
+      description: Например — МТС Москва, Tele2 Екатеринбург, Ростелеком домашний Wi-Fi
+      placeholder: "Оператор, город"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: network
+    attributes:
+      label: Тип сети
+      options:
+        - Мобильный LTE / 5G
+        - Домашний Wi-Fi
+        - Оба варианта
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Что произошло
+      description: Не подключается, отваливается через N минут, не работает конкретный сайт/звонок и т.д.
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Диагностика из приложения
+      description: Нажмите «Скопировать диагностику» в SherdShield и вставьте сюда (ключи и IP автоматически скрыты)
+      render: text
+    validations:
+      required: true
