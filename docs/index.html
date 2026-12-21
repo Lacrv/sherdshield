@@ -677,8 +677,8 @@
       </a>
       <nav class="nav-links" aria-label="Разделы">
         <a href="./HOW_IT_WORKS.md">Как работает</a>
+        <a href="#beta-keys">10 ключей</a>
         <a href="#architecture">Протокол</a>
-        <a href="#start">Подключение</a>
         <a href="#verify">Проверка APK</a>
       </nav>
       <a class="nav-cta" href="https://t.me/sherdvpn_app" target="_blank" rel="noopener">Получить ключ</a>
@@ -696,7 +696,7 @@
         <p class="lead">
           Одно приложение вместо связки сторонних клиентов. Зашифрованный мультиплексированный канал,
           автоматический обход российских сервисов и быстрый выбор ближайшего узла.
-          Персональный ключ выдаёт Telegram-бот.
+          10 ключей по 100 ГБ выложены прямо ниже; бессрочный безлимит — в боте.
         </p>
         <div class="actions">
           <a class="btn-primary" href="https://sherdnet.xyz/dl/SherdShield-latest.apk">
@@ -771,6 +771,28 @@
           <div class="tel-meta" id="previewMeta">Wi-Fi · 29 ms · Потоки: 8</div>
         </div>
       </aside>
+    </section>
+
+    <section id="beta-keys">
+      <h2>10 открытых бета-подписок (по 100 ГБ)</h2>
+      <p class="section-lead">
+        Копируй любую ссылку без Telegram — в каждой сразу 3 локации (LV / FI / FR), 100 ГБ и лимит до 2 одновременных IP.
+        Для бессрочного безлимитного ключа жми «Получить ключ для апк (бета)» в <a href="https://t.me/sherdvpn_app" target="_blank" rel="noopener" style="color:#EDEDED;border-bottom:1px solid rgba(237,237,237,0.2);">@sherdvpn_app</a>.
+      </p>
+      <div class="panel" style="padding:16px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px;">
+          <button class="node-row" type="button" data-copy-text="https://sherdnet.xyz/s/kgzW8M5kYvQO7kbs34jCp63D"><span class="node-left" style="font-family:var(--font-mono);font-size:12px;">#01 · .../kgzW8M5k</span><span class="node-rtt">100 ГБ</span></button>
+          <button class="node-row" type="button" data-copy-text="https://sherdnet.xyz/s/fXO-ajA8M_tpfFspb54BpG8X"><span class="node-left" style="font-family:var(--font-mono);font-size:12px;">#02 · .../fXO-ajA8</span><span class="node-rtt">100 ГБ</span></button>
+          <button class="node-row" type="button" data-copy-text="https://sherdnet.xyz/s/QgmRFuFnT1hMlLnDlsiKunmI"><span class="node-left" style="font-family:var(--font-mono);font-size:12px;">#03 · .../QgmRFuFn</span><span class="node-rtt">100 ГБ</span></button>
+          <button class="node-row" type="button" data-copy-text="https://sherdnet.xyz/s/H416bpyy9Yv-sWZKfeML795i"><span class="node-left" style="font-family:var(--font-mono);font-size:12px;">#04 · .../H416bpyy</span><span class="node-rtt">100 ГБ</span></button>
+          <button class="node-row" type="button" data-copy-text="https://sherdnet.xyz/s/i1H6OtXhppsNwJoekFiSZgAy"><span class="node-left" style="font-family:var(--font-mono);font-size:12px;">#05 · .../i1H6OtXh</span><span class="node-rtt">100 ГБ</span></button>
+          <button class="node-row" type="button" data-copy-text="https://sherdnet.xyz/s/wQJYAPbXiqTtpdeLtQBDol39"><span class="node-left" style="font-family:var(--font-mono);font-size:12px;">#06 · .../wQJYAPbX</span><span class="node-rtt">100 ГБ</span></button>
+          <button class="node-row" type="button" data-copy-text="https://sherdnet.xyz/s/-Z82gQ1Wq1NUoNEOxFA1f82I"><span class="node-left" style="font-family:var(--font-mono);font-size:12px;">#07 · .../-Z82gQ1W</span><span class="node-rtt">100 ГБ</span></button>
+          <button class="node-row" type="button" data-copy-text="https://sherdnet.xyz/s/v5z7uvfF7d2aoGi3T4EmPKwy"><span class="node-left" style="font-family:var(--font-mono);font-size:12px;">#08 · .../v5z7uvfF</span><span class="node-rtt">100 ГБ</span></button>
+          <button class="node-row" type="button" data-copy-text="https://sherdnet.xyz/s/nvUzd83DGFH9GyTjtdvH8sWt"><span class="node-left" style="font-family:var(--font-mono);font-size:12px;">#09 · .../nvUzd83D</span><span class="node-rtt">100 ГБ</span></button>
+          <button class="node-row" type="button" data-copy-text="https://sherdnet.xyz/s/HS6P2eUl2vxD-TlJ-Vlt9gVB"><span class="node-left" style="font-family:var(--font-mono);font-size:12px;">#10 · .../HS6P2eUl</span><span class="node-rtt">100 ГБ</span></button>
+        </div>
+      </div>
     </section>
 
     <section id="architecture">
@@ -934,6 +956,21 @@
           navigator.clipboard.writeText(target.textContent.trim()).then(function () {
             btn.textContent = "Скопировано";
             setTimeout(function () { btn.textContent = orig; }, 1400);
+          });
+        });
+      });
+      var copyTextBtns = Array.prototype.slice.call(document.querySelectorAll("[data-copy-text]"));
+      copyTextBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var val = btn.getAttribute("data-copy-text");
+          var badge = btn.querySelector(".node-rtt");
+          if (!val || !navigator.clipboard) return;
+          var orig = badge ? badge.textContent : "";
+          navigator.clipboard.writeText(val).then(function () {
+            if (badge) {
+              badge.textContent = "Скопировано";
+              setTimeout(function () { badge.textContent = orig; }, 1400);
+            }
           });
         });
       });
