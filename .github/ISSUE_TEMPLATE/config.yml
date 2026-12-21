@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Получить бета-ключ
+    url: https://t.me/sherdvpn_app
+    about: Персональный ключ и ссылка подписки SherdShield выдаются в Telegram-боте
+  - name: Поддержка и вопросы безопасности
+    url: https://t.me/SherdVPNsupp
+    about: Приватное обращение по уязвимостям, доступу и оплате

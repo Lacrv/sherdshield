@@ -2,7 +2,7 @@
 
 ## Подпись релизов
 
-Все официальные сборки Android APK подписываются постоянным релизным ключом (`APK Signature Scheme v2`):
+Все официальные сборки Android APK подписываются постоянным релизным ключом (`APK Signature Scheme v2/v3`):
 
 - **Signer DN**: `CN=SherdShield, O=SherdVPN, C=XX`
 - **Certificate SHA-256**: `efd41b42364807e1a001bee4a737f0e175d9c3a375d5613a58c16cb26d40c3f8`

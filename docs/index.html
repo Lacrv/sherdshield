@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SherdShield — Android VPN Beta</title>
+  <meta name="description" content="Легковесный VPN-клиент для Android на собственном защищённом транспорте. APK, контрольные суммы, описание протокола и получение ключа в боте.">
+  <meta name="theme-color" content="#111214">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #111214;
+      --bg-surface: #18191C;
+      --bg-raised: #212327;
+      --stroke: rgba(237, 237, 237, 0.09);
+      --stroke-active: rgba(237, 237, 237, 0.18);
+      --text-primary: #EDEDED;
+      --text-secondary: #A2A3AA;
+      --text-muted: #86878F;
+      --signal: #4CC38A;
+      --signal-surface: #141D18;
+      --signal-stroke: rgba(76, 195, 138, 0.32);
+      --amber: #E5A93C;
+      --radius-panel: 16px;
+      --radius-card: 12px;
+      --radius-control: 8px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--stroke);
+      background: rgba(17, 18, 20, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .brand svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      transition: color 140ms var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-cta {
+      height: 36px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-control);
+      background: var(--text-primary);
+      color: var(--bg-base);
+      font-size: 13px;
+      font-weight: 500;
+      transition: opacity 140ms var(--ease);
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.9;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 72px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--signal);
+      flex-shrink: 0;
+    }
+
+    .dot-amber {
+      background: var(--amber);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 4.4vw, 46px);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      max-width: 560px;
+    }
+
+    .lead {
+      margin: 20px 0 28px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 500px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary, .btn-secondary {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-control);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), opacity 140ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .btn-primary {
+      background: var(--text-primary);
+      color: var(--bg-base);
+      border: 1px solid var(--text-primary);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: var(--bg-raised);
+      color: var(--text-primary);
+      border: 1px solid var(--stroke);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--stroke-active);
+      background: #282A2F;
+    }
+
+    .btn-primary:active, .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .hero-meta {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive App Preview (real v2.6.0 dark instrument shell) */
+    .preview-shell {
+      justify-self: end;
+      width: 100%;
+      max-width: 340px;
+      background: var(--bg-surface);
+      border: 1px solid var(--stroke);
+      border-radius: 24px;
+      padding: 20px;
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .preview-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .preview-ver {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dial-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 0 24px;
+    }
+
+    .dial {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background: var(--signal-surface);
+      border: 1px solid var(--signal-stroke);
+      display: grid;
+      place-items: center;
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease), transform 140ms var(--ease);
+    }
+
+    .dial:active {
+      transform: scale(0.97);
+    }
+
+    .dial[data-state="idle"] {
+      background: var(--bg-raised);
+      border-color: var(--stroke-active);
+    }
+
+    .dial svg {
+      width: 30px;
+      height: 30px;
+      stroke: var(--signal);
+      transition: stroke 180ms var(--ease);
+    }
+
+    .dial[data-state="idle"] svg {
+      stroke: var(--text-primary);
+    }
+
+    .dial-status {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .dial-timer {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preview-nodes {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .node-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--radius-control);
+      background: var(--bg-base);
+      border: 1px solid var(--stroke);
+      font-size: 13px;
+      text-align: left;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .node-row:hover {
+      border-color: var(--stroke-active);
+    }
+
+    .node-row[data-active="true"] {
+      background: var(--bg-raised);
+      border-color: var(--stroke-active);
+    }
+
+    .node-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+
+    .node-rtt {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--signal);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preview-telemetry {
+      background: var(--bg-base);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-card);
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tel-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .tel-val {
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .tel-meta {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--stroke);
+      padding-top: 8px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-top: 1px solid var(--stroke);
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .section-lead {
+      margin: 0 0 32px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 620px;
+    }
+
+    /* Asymmetric feature layout */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-panel);
+      padding: 24px;
+    }
+
+    .panel h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .panel p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .cap-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .spec-list {
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--stroke);
+    }
+
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--stroke);
+      font-size: 13px;
+    }
+
+    .spec-list li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .spec-k {
+      color: var(--text-muted);
+    }
+
+    .spec-v {
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step {
+      background: var(--bg-surface);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-card);
+      padding: 20px;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .step p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .step a {
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--stroke-active);
+    }
+
+    /* Verify block */
+    .verify-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-panel);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .hash-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .hash-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .hash-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hash-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-primary);
+      background: var(--bg-base);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-control);
+      padding: 10px 12px;
+      word-break: break-all;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .verify-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .copy-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-control);
+      background: var(--bg-raised);
+      border: 1px solid var(--stroke);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
+    }
+
+    .copy-btn:hover {
+      border-color: var(--stroke-active);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--stroke);
+      padding: 32px 0 48px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 40px 0 48px;
+        gap: 36px;
+      }
+
+      .preview-shell {
+        justify-self: start;
+        max-width: 380px;
+      }
+
+      .cap-grid, .steps, .verify-box {
+        grid-template-columns: 1fr;
+      }
+
+      .verify-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    .fade-in {
+      animation: enter 320ms var(--ease) both;
+    }
+
+    @keyframes enter {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3L5 5.6v5.4c0 4.55 3.05 8.78 7 9.9 3.95-1.12 7-5.35 7-9.9V5.6L12 3z" stroke="#EDEDED" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9.5 12.2l1.8 1.8 3.5-3.6" stroke="#4CC38A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>SherdShield</span>
+      </a>
+      <nav class="nav-links" aria-label="Разделы">
+        <a href="#architecture">Протокол</a>
+        <a href="#start">Подключение</a>
+        <a href="#verify">Проверка APK</a>
+        <a href="./PROTOCOL.md">Спецификация</a>
+      </nav>
+      <a class="nav-cta" href="https://t.me/sherdvpn_app" target="_blank" rel="noopener">Получить ключ</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero fade-in" style="border-top: 0;">
+      <div>
+        <div class="status-line">
+          <span class="dot" aria-hidden="true"></span>
+          <span>v2.6.0 beta · Android 7.0 – 15+ · 3 локации</span>
+        </div>
+        <h1>Лёгкий VPN для Android на собственном транспорте</h1>
+        <p class="lead">
+          Одно приложение вместо связки сторонних клиентов. Зашифрованный мультиплексированный канал,
+          автоматический обход российских сервисов и быстрый выбор ближайшего узла.
+          Персональный ключ выдаёт Telegram-бот.
+        </p>
+        <div class="actions">
+          <a class="btn-primary" href="https://sherdnet.xyz/dl/SherdShield-latest.apk">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Скачать APK · 24.3 MB</span>
+          </a>
+          <a class="btn-secondary" href="https://t.me/sherdvpn_app" target="_blank" rel="noopener">
+            <span>Ключ в @sherdvpn_app</span>
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span>arm64-v8a + armeabi-v7a</span>
+          <span>SHA-256 подписан v2/v3</span>
+          <span>Happ работает отдельно</span>
+        </div>
+      </div>
+
+      <aside class="preview-shell" aria-label="Превью интерфейса SherdShield v2.6.0">
+        <div class="preview-top">
+          <span class="preview-brand">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L5 5.6v5.4c0 4.55 3.05 8.78 7 9.9 3.95-1.12 7-5.35 7-9.9V5.6L12 3z" stroke="#4CC38A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9.5 12.2l1.8 1.8 3.5-3.6" stroke="#4CC38A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>SherdShield</span>
+          </span>
+          <span class="preview-ver">v2.6.0</span>
+        </div>
+
+        <div class="dial-wrap">
+          <button class="dial" id="previewDial" type="button" data-state="connected" aria-label="Переключить состояние превью">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+              <line x1="12" y1="2" x2="12" y2="12"/>
+            </svg>
+          </button>
+          <div class="dial-status">
+            <span class="dot" id="previewDot" aria-hidden="true"></span>
+            <span id="previewStateText">Подключён</span>
+          </div>
+          <div class="dial-timer" id="previewTimer">00:14:28</div>
+        </div>
+
+        <div class="preview-nodes" role="group" aria-label="Локации">
+          <button class="node-row" type="button" data-active="true" data-rtt="29 ms">
+            <span class="node-left">Riga (LV)</span>
+            <span class="node-rtt">29 ms</span>
+          </button>
+          <button class="node-row" type="button" data-active="false" data-rtt="42 ms">
+            <span class="node-left">Finland (FI)</span>
+            <span class="node-rtt">42 ms</span>
+          </button>
+          <button class="node-row" type="button" data-active="false" data-rtt="58 ms">
+            <span class="node-left">France (FR)</span>
+            <span class="node-rtt">58 ms</span>
+          </button>
+        </div>
+
+        <div class="preview-telemetry">
+          <div>
+            <div class="tel-label">Входящий</div>
+            <div class="tel-val">184.6 MB</div>
+          </div>
+          <div>
+            <div class="tel-label">Исходящий</div>
+            <div class="tel-val">26.2 MB</div>
+          </div>
+          <div class="tel-meta" id="previewMeta">Wi-Fi · 29 ms · Потоки: 8</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="architecture">
+      <h2>Коротко о протоколе и маршрутизации</h2>
+      <p class="section-lead">
+        Публичная спецификация описывает криптографию, модель потоков и обработку данных.
+        Конфигурация серверов, ключи доступа и внутренние параметры транспорта остаются закрытыми.
+      </p>
+
+      <div class="cap-grid">
+        <div class="panel">
+          <h3>Криптографический контур</h3>
+          <p>
+            Каждая сессия устанавливается поверх X25519 с выводом направленных ключей через HKDF-SHA256.
+            Полезная нагрузка шифруется AEAD (AES-256-GCM или ChaCha20-Poly1305) с последовательными
+            nonce, защитой от повторов и регулярной ротацией ключей внутри сессии.
+          </p>
+          <ul class="spec-list">
+            <li><span class="spec-k">Обмен ключами</span><span class="spec-v">X25519 ECDH</span></li>
+            <li><span class="spec-k">Вывод ключей</span><span class="spec-v">HKDF-SHA256</span></li>
+            <li><span class="spec-k">Шифрование</span><span class="spec-v">AES-256-GCM / ChaCha20-Poly1305</span></li>
+            <li><span class="spec-k">Транспорт</span><span class="spec-v">TCP streams + UDP relay + IPv6</span></li>
+            <li><span class="spec-k">Привязка узлов</span><span class="spec-v">Автоподписка + авто-failover</span></li>
+          </ul>
+        </div>
+
+        <div class="cap-stack">
+          <div class="panel">
+            <h3>Умная автотуннелизация</h3>
+            <p>
+              Домены <code>.ru</code>, <code>.рф</code>, <code>.su</code>, локальные подсети и около 65 российских
+              приложений (банки, маркетплейсы, Госуслуги, Яндекс, VK) идут напрямую мимо VPN.
+              Если провайдер ограничивает доступ к IP, соединение автоматически уходит в туннель.
+            </p>
+          </div>
+
+          <div class="panel">
+            <h3>Автовыбор и резерв</h3>
+            <p>
+              Кнопка «Автовыбор» измеряет прямой TCP-пинг до всех локаций подписки даже при включённом VPN.
+              Если активный сервер перестаёт отвечать дольше 10 секунд, клиент сам переключается на резервный узел.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start">
+      <h2>Подключение за три шага</h2>
+      <p class="section-lead">
+        Все обновления APK ставятся поверх текущей версии без потери сохранённого ключа и списка серверов.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Получи ссылку в боте</h3>
+          <p>
+            Открой <a href="https://t.me/sherdvpn_app" target="_blank" rel="noopener">@sherdvpn_app</a> и запроси
+            персональный бета-ключ или ссылку подписки. Выдача идёт индивидуально по квоте.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>Установи APK</h3>
+          <p>
+            Скачай <a href="https://sherdnet.xyz/dl/SherdShield-latest.apk">SherdShield v2.6.0</a>
+            (подходит под большинство смартфонов Android 7.0 – 15+). Контрольную сумму можно сверить ниже.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Вставь и подключайся</h3>
+          <p>
+            Нажми на ссылку подписки или «Вставить ключ из буфера» в приложении, затем запусти питание.
+            При проблеме нажми «Диагностика» — в отчёт не попадают ключи, IP серверов и трафик.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="verify">
+      <h2>Проверка подлинности APK</h2>
+      <p class="section-lead">
+        Официальные сборки подписываются одним и тем же релизным ключом. При несовпадении SHA-256 файл устанавливать не стоит.
+      </p>
+
+      <div class="verify-box">
+        <div>
+          <div class="hash-row">
+            <span class="hash-label">SHA-256 файла SherdShield-v2.6.0-universal.apk</span>
+            <code class="hash-code" id="apkHash">694a5b65b9d1aed1ad0e064cea1e7f58320440bb3ed5f05e993ea94a957ee2b3</code>
+          </div>
+          <div class="hash-row">
+            <span class="hash-label">SHA-256 сертификата подписи (APK Signature Scheme v2/v3)</span>
+            <code class="hash-code" id="certHash">efd41b42364807e1a001bee4a737f0e175d9c3a375d5613a58c16cb26d40c3f8</code>
+          </div>
+        </div>
+        <div class="verify-actions">
+          <button class="copy-btn" type="button" data-copy="apkHash">Скопировать SHA-256</button>
+          <button class="copy-btn" type="button" data-copy="certHash">Скопировать cert</button>
+          <a class="copy-btn" style="display:inline-flex;align-items:center;justify-content:center;" href="./SHA256SUMS.txt">SHA256SUMS.txt</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>SherdShield Beta · Только Android (Windows в плане)</span>
+    <div class="footer-links">
+      <a href="./PROTOCOL.md">Спецификация</a>
+      <a href="https://t.me/sherdvpn_app" target="_blank" rel="noopener">Бот ключей</a>
+      <a href="https://t.me/SherdVPNsupp" target="_blank" rel="noopener">Поддержка</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var dial = document.getElementById("previewDial");
+      var dot = document.getElementById("previewDot");
+      var stateText = document.getElementById("previewStateText");
+      var timerEl = document.getElementById("previewTimer");
+      var metaEl = document.getElementById("previewMeta");
+      var nodes = Array.prototype.slice.call(document.querySelectorAll(".node-row"));
+      var currentRtt = "29 ms";
+      var connected = true;
+
+      dial.addEventListener("click", function () {
+        connected = !connected;
+        dial.setAttribute("data-state", connected ? "connected" : "idle");
+        dot.style.background = connected ? "#4CC38A" : "#86878F";
+        stateText.textContent = connected ? "Подключён" : "Отключён";
+        timerEl.textContent = connected ? "00:14:28" : "00:00:00";
+        timerEl.style.color = connected ? "#EDEDED" : "#86878F";
+        metaEl.textContent = connected ? ("Wi-Fi · " + currentRtt + " · Потоки: 8") : "Нет активной сессии";
+      });
+
+      nodes.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          nodes.forEach(function (n) { n.setAttribute("data-active", "false"); });
+          btn.setAttribute("data-active", "true");
+          currentRtt = btn.getAttribute("data-rtt") || "29 ms";
+          if (connected) {
+            metaEl.textContent = "Wi-Fi · " + currentRtt + " · Потоки: 8";
+          }
+        });
+      });
+
+      var copyBtns = Array.prototype.slice.call(document.querySelectorAll("[data-copy]"));
+      copyBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = document.getElementById(btn.getAttribute("data-copy"));
+          if (!target || !navigator.clipboard) return;
+          var orig = btn.textContent;
+          navigator.clipboard.writeText(target.textContent.trim()).then(function () {
+            btn.textContent = "Скопировано";
+            setTimeout(function () { btn.textContent = orig; }, 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
