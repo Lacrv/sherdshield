@@ -1,1 +1,1 @@
-f5185b11c0cae1b197155110cfa690ba255e68630fd758c2bcc4ce8d8293408c  SherdShield-v2.7.0-universal.apk
+89ca47c8ebb4cf576ea443403cebeacea8732d9d15b4fccd436b227643ddee23  SherdShield-v2.7.1-universal.apk

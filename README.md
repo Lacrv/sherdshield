@@ -7,7 +7,7 @@
 Тонкий клиент без сторонних оболочек · Умная автотуннелизация · Автовыбор локации
 
 ![Platform](https://img.shields.io/badge/Android-7.0%20--%2015%2B-4CC38A?style=flat-square&labelColor=18191C)
-![Release](https://img.shields.io/badge/Release-v2.7.0--beta-EDEDED?style=flat-square&labelColor=18191C)
+![Release](https://img.shields.io/badge/Release-v2.7.1--beta-EDEDED?style=flat-square&labelColor=18191C)
 ![ABI](https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a-A2A3AA?style=flat-square&labelColor=18191C)
 ![Wave](https://img.shields.io/badge/Beta%20Wave-10%20keys%20%C3%97%20100%20GB-E5A93C?style=flat-square&labelColor=18191C)
 
@@ -65,7 +65,7 @@
 ## Быстрый старт (3 шага)
 
 1. **Возьми подписку:** скопируй любую из 10 ссылок выше (100 ГБ) или забери бессрочный безлимитный ключ в [@sherdvpn_app](https://t.me/sherdvpn_app) кнопкой **«Получить ключ для апк (бета)»**.
-2. **Скачай и установи APK:** [SherdShield-latest.apk](https://sherdnet.xyz/dl/SherdShield-latest.apk) (`SherdShield-v2.7.0-universal.apk` в `releases/`). На Samsung/Xiaomi может появиться стандартное предупреждение Play Защиты для приложений не из Google Play — это нормально, хэш файла проверяется ниже.
+2. **Скачай и установи APK:** [SherdShield-latest.apk](https://sherdnet.xyz/dl/SherdShield-latest.apk) (`SherdShield-v2.7.1-universal.apk` в `releases/`). На Samsung/Xiaomi может появиться стандартное предупреждение Play Защиты для приложений не из Google Play — это нормально, хэш файла проверяется ниже.
 3. **Подключайся:** нажми на ссылку подписки (или «Вставить ключ из буфера» в приложении) и включи кнопку питания.
 
 ### Проверка подлинности APK
