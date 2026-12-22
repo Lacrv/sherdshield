@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.8.1 (2026-12-22)
+
+- Встроен движок **MRTT** (`libmrttclient.so` + `libmdtt.so`, GNU GPL v3.0 — см. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)) для режима **«Белые списки»** через TURN-серверы звонков VK и MAX прямо внутри APK.
+- Вшит готовый профиль **SherdShield Riga · MRTT** по умолчанию (работает в один тап без ручной вставки ключа; свой `mrtt://` или VPS можно задать поверх).
+- Добавлена нижняя скользящая плашка-переключатель `VPN` | `Белые списки` (тап и свайп пальцем с хаптиком, честные статусы без фейкового зелёного).
+- Исправлен замер пинга серверов (`measureTcpPingMs`): DNS резолвится до старта таймера, берётся минимум из 2 TCP-рукопожатий.
+- Убрана недоступная с РФ локация `Finland (FI)` из выдачи подписок; активный пул: **Riga (LV)**, **France (FR)** и **MRTT TURN (Riga)**.
+
+## v2.7.2 (2026-12-22)
+
+- Исправлен panic `core panic: reflect: call of unknown method on ptr Value` при старте туннеля на Xiaomi / HyperOS: сужена область обфускации `garble` только на собственный код без `-tiny` (gVisor и stdlib `reflect` не затрагиваются).
+
 ## v2.7.1 (2026-12-22)
 
 - Исправлены вылеты при нажатии кнопки питания на Xiaomi / HyperOS (Android 14+): убрана гонка одновременного запроса `POST_NOTIFICATIONS` и `VpnService.prepare()` / `startForegroundService()`, добавлен безопасный fallback для `startForeground(..., SPECIAL_USE)`, `START_NOT_STICKY` (без фонового краш-лупа) и проверка фокуса окна перед авто-failover.
