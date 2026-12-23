@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.8.2 (2026-12-23)
+
+- Исправлен сбой `java.lang.InterruptedException` в `MrttVpnService` при остановке / перезапуске MRTT-сервиса (`Thread.sleep` в `stopTunnel` и `establishAndHandOffTun`).
+- На стороне инфраструктуры локация **Riga (LV)** переведена за релей-вход в обход прямого TCP-блэкхола (подписки обновляются автоматически, без переустановки ключей).
+
 ## v2.8.1 (2026-12-22)
 
 - Встроен движок **MRTT** (`libmrttclient.so` + `libmdtt.so`, GNU GPL v3.0 — см. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)) для режима **«Белые списки»** через TURN-серверы звонков VK и MAX прямо внутри APK.
