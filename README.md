@@ -7,7 +7,7 @@
 Тонкий клиент без сторонних оболочек · Умная автотуннелизация · Автовыбор локации
 
 ![Platform](https://img.shields.io/badge/Android-7.0%20--%2015%2B-4CC38A?style=flat-square&labelColor=18191C)
-![Release](https://img.shields.io/badge/Release-v2.8.2--beta-EDEDED?style=flat-square&labelColor=18191C)
+![Release](https://img.shields.io/badge/Release-v2.9.0--beta-EDEDED?style=flat-square&labelColor=18191C)
 ![ABI](https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a-A2A3AA?style=flat-square&labelColor=18191C)
 ![Wave](https://img.shields.io/badge/Beta%20Wave-10%20keys%20%C3%97%20100%20GB-E5A93C?style=flat-square&labelColor=18191C)
 
@@ -27,7 +27,7 @@
 
 ---
 
-## Ключевые возможности (v2.8.1)
+## Ключевые возможности (v2.9.0)
 
 | Возможность | Что делает |
 | --- | --- |
@@ -66,7 +66,7 @@
 ## Быстрый старт (3 шага)
 
 1. **Возьми подписку:** скопируй любую из 10 ссылок выше (100 ГБ) или забери бессрочный безлимитный ключ в [@sherdvpn_app](https://t.me/sherdvpn_app) кнопкой **«Получить ключ для апк (бета)»**.
-2. **Скачай и установи APK:** [SherdShield-latest.apk](https://sherdnet.xyz/dl/SherdShield-latest.apk) (`SherdShield-v2.8.2-universal.apk` в `releases/`). На Samsung/Xiaomi может появиться стандартное предупреждение Play Защиты для приложений не из Google Play — это нормально, хэш файла проверяется ниже.
+2. **Скачай и установи APK:** [SherdShield-latest.apk](https://sherdnet.xyz/dl/SherdShield-latest.apk) (`SherdShield-v2.9.0-universal.apk` в `releases/`). На Samsung/Xiaomi может появиться стандартное предупреждение Play Защиты для приложений не из Google Play — это нормально, хэш файла проверяется ниже.
 3. **Подключайся:** нажми на ссылку подписки (или «Вставить ключ из буфера» в приложении) и включи кнопку питания.
 
 ### Проверка подлинности APK
@@ -85,7 +85,7 @@ sha256sum -c releases/SHA256SUMS.txt
 - [**docs/HOW_IT_WORKS.md**](docs/HOW_IT_WORKS.md) — подробная схема работы, поток данных, архитектура «тонкий клиент + умный сервер» и модель защиты от абуза.
 - [**docs/PROTOCOL.md**](docs/PROTOCOL.md) — верхнеуровневая спецификация криптографии, потоков и приватности.
 - [**docs/index.html**](docs/index.html) — статическая страница проекта под **GitHub Pages** (`Settings → Pages → main / /docs`).
-- [**CHANGELOG.md**](CHANGELOG.md) — история версий с `v2.1.0` по `v2.8.2`.
+- [**CHANGELOG.md**](CHANGELOG.md) — история версий с `v2.1.0` по `v2.9.0`.
 - [**THIRD_PARTY_NOTICES.md**](THIRD_PARTY_NOTICES.md) — лицензии сторонних компонентов (`MRTT` / `GPL-3.0`, `MasterDnsVPN` / `MIT`).
 - [**SECURITY.md**](SECURITY.md) — политика безопасности и приватная связь по уязвимостям.
 
