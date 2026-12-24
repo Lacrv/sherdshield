@@ -1,1 +1,2 @@
 24ccf67f4102b501ace28a830736ff1e552bd8d8df85a00c732e9b55e884a0ac  SherdShield-v2.9.0-universal.apk
+27902cf4dc0c9e10901ac28848f63bf8f917c51507ac23c1a9b9a6ae50c57c8f  SherdShield-v2.9.0-windows-beta-amd64.exe

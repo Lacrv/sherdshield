@@ -2,16 +2,16 @@
 
 # SherdShield
 
-**Лёгкий Android VPN-клиент на собственном зашифрованном транспорте**
+**Лёгкий VPN-клиент для Android и Windows (Beta) на собственном зашифрованном транспорте**
 
-Тонкий клиент без сторонних оболочек · Умная автотуннелизация · Автовыбор локации
+Тонкий клиент без сторонних оболочек · Умная автотуннелизация · Windows без прав администратора
 
-![Platform](https://img.shields.io/badge/Android-7.0%20--%2015%2B-4CC38A?style=flat-square&labelColor=18191C)
+![Android](https://img.shields.io/badge/Android-7.0%20--%2015%2B-4CC38A?style=flat-square&labelColor=18191C)
+![Windows](https://img.shields.io/badge/Windows-10%2F11%20Beta-4CC38A?style=flat-square&labelColor=18191C)
 ![Release](https://img.shields.io/badge/Release-v2.9.0--beta-EDEDED?style=flat-square&labelColor=18191C)
-![ABI](https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a-A2A3AA?style=flat-square&labelColor=18191C)
 ![Wave](https://img.shields.io/badge/Beta%20Wave-10%20keys%20%C3%97%20100%20GB-E5A93C?style=flat-square&labelColor=18191C)
 
-[**Скачать APK**](https://sherdnet.xyz/dl/SherdShield-latest.apk) · [**Получить ключ в @sherdvpn_app**](https://t.me/sherdvpn_app) · [**Как работает**](docs/HOW_IT_WORKS.md) · [**Протокол**](docs/PROTOCOL.md) · [**Безопасность**](SECURITY.md)
+[**Скачать APK (Android)**](https://sherdnet.xyz/dl/SherdShield-latest.apk) · [**Скачать EXE (Windows Beta)**](https://sherdnet.xyz/dl/SherdShield-windows-beta.exe) · [**GitHub Releases**](https://github.com/Lacrv/sherdshield/releases/latest) · [**Ключ в @sherdvpn_app**](https://t.me/sherdvpn_app)
 
 </div>
 
@@ -19,7 +19,7 @@
 
 ## О проекте
 
-**SherdShield** — самостоятельное Android-приложение для стабильной работы в условиях фильтрации и мобильного интернета. Happ, Hiddify и V2Ray не требуются: один APK, одна подписка, две прямые локации (**Riga · France**) + встроенный режим **Белые списки (MRTT · VK / MAX TURN)**.
+**SherdShield** — самостоятельный VPN-клиент для **Android** и **Windows (Beta)** для стабильной работы в условиях фильтрации. Happ, Hiddify и V2Ray не требуются: одна подписка, две прямые локации (**Riga · Germany**) + на Android встроенный режим **Белые списки (MRTT · VK / MAX TURN)**.
 
 > **Публичная бета:** **10 готовых подписок по 100 ГБ** лежат прямо ниже — можно забрать и тестировать без Telegram.
 >
@@ -38,13 +38,14 @@
 | **Автообновляемые подписки** | Ссылка `https://sherdnet.xyz/s/...` открывается прямо из Telegram и синхронизирует список серверов в фоне каждые 6 часов |
 | **Полноценный транспорт** | `X25519` + `HKDF-SHA256` + `AES-256-GCM` / `ChaCha20-Poly1305`, TCP-потоки с изоляцией ошибок, UDP-релей (звонки / игры) и IPv6 без утечек |
 | **Обновления поверх текущей версии** | Постоянная подпись `v2/v3` и тихий баннер обновления внутри приложения без потери ключей |
+| **Windows-клиент (Beta, без прав админа)** | Один переносимый `.exe` (`8.1 МБ`, манифест `asInvoker`, без установки драйверов и UAC — запускается даже под обычной учёткой в колледже/офисе и с флешки). Системный прокси `HKCU` + `SOCKS5`, детектор конфликта с другими VPN, автооткат прокси при выходе |
 | **Быстрая оболочка Android** | Графитовый интерфейс без визуального шума, адаптация под вырезы Android 15, плитка быстрых настроек в шторке (Quick Settings Tile) |
 
 ---
 
 ## 10 открытых бета-подписок (по 100 ГБ)
 
-Можно копировать прямо отсюда без захода в Telegram. В каждой ссылке сразу активные локации (**Riga · France**) + встроенный MRTT для белых списков. Лимиты на каждый ключ: `100 ГБ`, `30 дней`, до `100 Мбит/с`, до `2 одновременных IP`, `4 канала`.
+Можно копировать прямо отсюда без захода в Telegram. В каждой ссылке сразу активные локации (**Riga · Germany**) + встроенный MRTT для белых списков на Android. Лимиты на каждый ключ: `100 ГБ`, `30 дней`, до `100 Мбит/с`, до `2 одновременных IP`, `4 канала`.
 
 | # | Ссылка подписки | Квота | Устройств (IP) |
 | --- | --- | --- | --- |
@@ -66,17 +67,20 @@
 ## Быстрый старт (3 шага)
 
 1. **Возьми подписку:** скопируй любую из 10 ссылок выше (100 ГБ) или забери бессрочный безлимитный ключ в [@sherdvpn_app](https://t.me/sherdvpn_app) кнопкой **«Получить ключ для апк (бета)»**.
-2. **Скачай и установи APK:** [SherdShield-latest.apk](https://sherdnet.xyz/dl/SherdShield-latest.apk) (`SherdShield-v2.9.0-universal.apk` в `releases/`). На Samsung/Xiaomi может появиться стандартное предупреждение Play Защиты для приложений не из Google Play — это нормально, хэш файла проверяется ниже.
-3. **Подключайся:** нажми на ссылку подписки (или «Вставить ключ из буфера» в приложении) и включи кнопку питания.
+2. **Скачай клиент:**
+   - **Android:** [SherdShield-latest.apk](https://sherdnet.xyz/dl/SherdShield-latest.apk) (`SherdShield-v2.9.0-universal.apk` в [Releases](https://github.com/Lacrv/sherdshield/releases/latest)). На Samsung/Xiaomi может появиться стандартное предупреждение Play Защиты для приложений не из Google Play — это нормально, хэш проверяется ниже.
+   - **Windows (Beta):** [SherdShield-windows-beta.exe](https://sherdnet.xyz/dl/SherdShield-windows-beta.exe) (`SherdShield-v2.9.0-windows-beta-amd64.exe` в [Releases](https://github.com/Lacrv/sherdshield/releases/latest)). Не требует прав администратора и установки (для portable-режима на флешке положи рядом пустой файл `sherdshield.portable`). Перед подключением отключи другие VPN-клиенты.
+3. **Подключайся:** вставь ссылку подписки (кнопка «Вставить из буфера») и нажми кнопку питания.
 
-### Проверка подлинности APK
+### Проверка подлинности сборок
 
 ```bash
 sha256sum -c releases/SHA256SUMS.txt
 ```
 
-- **Signer DN:** `CN=SherdShield, O=SherdVPN, C=XX`
-- **Certificate SHA-256 (`v2/v3`):** `efd41b42364807e1a001bee4a737f0e175d9c3a375d5613a58c16cb26d40c3f8`
+- **Windows Beta EXE SHA-256:** `27902cf4dc0c9e10901ac28848f63bf8f917c51507ac23c1a9b9a6ae50c57c8f`
+- **Android APK Signer DN:** `CN=SherdShield, O=SherdVPN, C=XX`
+- **Android APK Certificate SHA-256 (`v2/v3`):** `efd41b42364807e1a001bee4a737f0e175d9c3a375d5613a58c16cb26d40c3f8`
 
 ---
 
@@ -101,7 +105,7 @@ sha256sum -c releases/SHA256SUMS.txt
 
 ## Ограничения и приватность
 
-- **Платформа:** сейчас только Android (клиент под Windows планируется следующим этапом).
+- **Платформа:** Android (`7.0–15+`) и Windows 10/11 (`amd64`, **публичная бета**, без прав администратора, режим системного прокси / SOCKS5; режим «Белые списки» пока только на Android).
 - **Квота волны:** 10 ключей × 100 ГБ, привязка `1 TG = 1 ключ`, до `2 IP` одновременно.
 - **Закрытое ядро:** исходники серверной части, панели, нативного транспортного ядра и боевые профили намеренно не публикуются, чтобы не упрощать преждевременное снятие сигнатур. Подлинность сборки подтверждается постоянной подписью APK и `SHA256SUMS.txt`.
 - **Поддержка:** [@SherdVPNsupp](https://t.me/SherdVPNsupp)
